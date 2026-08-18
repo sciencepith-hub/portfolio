@@ -1145,6 +1145,152 @@ nav, header, section, footer{ position:relative; z-index:1; }
   .grain{animation:none;}
   .reveal-blur{opacity:1;filter:none;transform:none;}
 }
+  /* ============================================================
+     RESPONSIVE LAYER — tablet + refined mobile (additive only)
+     Desktop layout above is untouched; these override at smaller widths.
+     ============================================================ */
+
+  /* ---------- TABLET (1024px and below) ---------- */
+  @media(max-width:1024px){
+    :root{ --nav-h:62px; }
+    .nav{ gap:clamp(12px,2vw,28px); padding:0 22px; }
+    .nav a{ font-size:13px; padding:7px 12px; }
+
+    .headline{ font-size:clamp(1.7rem,4.6vw,3.4rem); }
+
+    /* disciplines: pull the frames in, keep all three columns readable */
+    .disc-stage{
+      grid-template-columns:1fr minmax(180px,300px) 1fr;
+      gap:clamp(12px,2.4vw,32px);
+      padding:0 clamp(16px,3vw,40px);
+    }
+    .disc-frame.left,.disc-frame.right{ max-width:400px; }
+    .disc-word{ font-size:clamp(1.15rem,2.2vw,2rem); }
+    .stat-figure{ font-size:clamp(2rem,3.4vw,3rem); min-width:clamp(3.4rem,6vw,5.6rem); }
+    .stat-label{ font-size:clamp(.72rem,.95vw,.92rem); }
+    .stat-row{ gap:clamp(14px,2vw,28px); padding:clamp(14px,2.4vh,30px) 0; }
+
+    /* valuation logos: tighter columns */
+    .val-stage{ gap:clamp(16px,3vw,50px); padding:0 clamp(16px,3.5vw,50px); }
+    .logo-grid{ max-width:440px; gap:clamp(22px,3vh,40px) clamp(20px,3vw,50px); }
+    .logo-grid img{ max-width:clamp(96px,11vw,150px); height:clamp(42px,5vw,66px); }
+    .val-figure{ font-size:clamp(1.7rem,3.4vw,2.9rem); }
+
+    /* narrative + testimonials keep max-width sensible */
+    .narr-copy{ font-size:clamp(1rem,1.6vw,1.28rem); }
+    .test-body{ font-size:clamp(1rem,1.5vw,1.32rem); }
+    .test-wrap{ gap:clamp(18px,2.6vw,44px); }
+    .test-card-slot{ top:calc(var(--nav-h) + 80px); }
+
+    /* river images a touch smaller */
+    .river-img{ height:clamp(130px,18vw,210px); }
+  }
+
+  /* ---------- LANDSCAPE PHONE / SMALL TABLET (768px and below) ---------- */
+  @media(max-width:768px){
+    .headline{ white-space:normal; max-width:18ch; line-height:1.14; }
+    .mascot{ width:clamp(80px,13vw,120px); }
+
+    /* stack the disciplines cleanly: image on top, wheel below, stats hidden-then-shown */
+    .disc-stage{
+      grid-template-columns:1fr;
+      grid-template-rows:auto auto;
+      justify-items:center;
+      gap:18px;
+      padding:0 20px;
+    }
+    /* on phones: hide stat panels; make frames auto-height so the empty one
+       (whose stats are hidden) collapses and only the active image shows */
+    .disc-stats{ display:none; }
+    .disc-frame{
+      position:static; aspect-ratio:auto; max-height:none; width:auto;
+      justify-self:center; grid-column:1;
+    }
+    .disc-frame.left,.disc-frame.right{ max-width:min(72vw,360px); }
+    .disc-frame img{
+      position:static; width:100%; height:auto; max-height:42vh;
+      object-fit:contain;
+    }
+    /* hidden (inactive) images already have opacity:0; also remove them from flow */
+    .disc-frame img:not(.active){ display:none; }
+    .disc-frame.left{ justify-self:center; max-width:min(70vw,360px); max-height:42vh; }
+    .disc-words{ height:auto; -webkit-mask-image:none; mask-image:none; }
+    .disc-track{ transform:none !important; }        /* no wheel offset when stacked */
+    .disc-word{
+      opacity:.32; transform:none; height:auto; padding:5px 0;
+      font-size:1.2rem;
+    }
+    .disc-word.active{ opacity:1; transform:scale(1); }
+    .disc-word.near{ opacity:.5; transform:none; }
+
+    .val-figure{ font-size:clamp(1.6rem,5vw,2.3rem); }
+    .val-sub{ font-size:.9rem; }
+  }
+
+  /* ---------- PORTRAIT PHONE (560px and below) ---------- */
+  @media(max-width:560px){
+    :root{ --nav-h:58px; }
+    .nav{ gap:8px; padding:0 12px; justify-content:center; flex-wrap:wrap; }
+    .nav a{ font-size:12px; padding:6px 9px; }
+
+    .headline{ font-size:clamp(1.5rem,7.4vw,2.1rem); max-width:15ch; }
+    .footnote{ font-size:.95rem; }
+    /* mascot can crowd the headline on narrow phones — hide it there */
+    .mascot{ display:none; }
+
+    /* stats: number and label stack a bit tighter, never overflow */
+    .stat-figure{ font-size:clamp(1.8rem,8vw,2.4rem); min-width:3.2rem; }
+    .stat-label{ font-size:.72rem; line-height:1.24; }
+    .stat-row{ gap:12px; padding:12px 0; }
+    .stat-note{ font-size:.8rem; }
+
+    /* valuation: logos in a tidy 3-col but smaller, figure between */
+    .val-stage{ gap:18px 12px; padding:10vh 14px 6vh; }
+    .logo-grid{ gap:16px 10px; }
+    .logo-grid img{ max-width:70px; height:30px; }
+
+    /* narrative photo strip: show 3, smaller radius */
+    .photo-strip{ gap:9px; padding:0 12px; }
+    .narr-copy{ font-size:.98rem; padding:0 18px; }
+    .narr-copy p:first-child::first-letter{ font-size:3.1em; }
+
+    /* testimonials: single column already; tighten */
+    .test-body{ font-size:.98rem; line-height:1.95; }
+    .test-head{ font-size:clamp(1.3rem,5.5vw,1.7rem); }
+    .who{ width:1.5em; height:1.5em; }
+
+    /* footer: full-width stacked links */
+    .foot-line{ font-size:clamp(1.5rem,7vw,2.2rem); }
+    .foot-links{ gap:8px; }
+    .foot-link{ padding:9px 15px; font-size:12.5px; }
+    .foot-base{ flex-direction:column; text-align:center; gap:16px; }
+    .foot-id{ align-items:center; }
+
+    /* river: smaller, still moving */
+    .river-img{ height:112px; }
+
+    /* ambient effects lighter on small screens for perf */
+    .aurora{ filter:blur(55px); }
+    .grain{ opacity:.06; }
+  }
+
+  /* ---------- VERY SMALL (400px and below) ---------- */
+  @media(max-width:400px){
+    .headline{ font-size:clamp(1.35rem,8vw,1.8rem); }
+    .stat-figure{ font-size:2rem; min-width:2.9rem; }
+    .stat-label{ font-size:.68rem; }
+    .logo-grid img{ max-width:60px; height:26px; }
+    .disc-word{ font-size:1.05rem; }
+    /* only 2 photos on very narrow screens so they stay legible */
+    .photo-strip{ grid-template-columns:repeat(2,1fr); }
+    .photo-strip figure:nth-child(3){ display:none; }
+  }
+
+  /* ---------- LANDSCAPE ORIENTATION (short height) ---------- */
+  @media(max-height:560px) and (orientation:landscape){
+    .hero{ min-height:auto; padding:calc(var(--nav-h) + 40px) 32px 50px; }
+    .disc-frame.left{ max-height:70vh; }
+  }
 </style>
 </head>
 <body>
